@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createTask } from '../api/tasks.js';
+import Button from './Button.jsx';
 
 function NewTaskForm({ onTaskCreated }) {
   const [title, setTitle] = useState('');
@@ -33,13 +34,13 @@ function NewTaskForm({ onTaskCreated }) {
           onChange={(e) => setTitle(e.target.value)}
           disabled={isSubmitting}
         />
-        <button
+        <Button
           type="submit"
-          className="btn btn-primary btn-lg"
+          label={isSubmitting ? 'Adding...' : 'Add Task'}
           disabled={isSubmitting || !title.trim()}
-        >
-          {isSubmitting ? 'Adding...' : 'Add Task'}
-        </button>
+          variant="primary"
+          className="btn-lg"
+        />
       </div>
     </form>
   );
